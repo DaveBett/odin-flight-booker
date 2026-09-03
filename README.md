@@ -20,23 +20,25 @@ The application models a realistic flight reservation flow: searching flights ac
   ↓ (POST /bookings - Transactional Creation)
 [Booking Confirmation Page + Trigger Action Mailer]
 ```
-Technical Objectives
-    - Relational Schema Modeling: Designed normalized relationships between Airport (origin/destination foreign keys), Flight, Booking, and Passenger.
-    - Advanced Query Filtering: Built search queries that filter available departures using departure/arrival airport codes and specific date ranges.
-    - Nested Form Architecture: Utilized accepts_nested_attributes_for to dynamically build and persist multiple Passenger records inside a single Booking form submission.
-    - Transactional Integrity: Ensured flight reservations and related passenger assignments save atomically to avoid orphan database records.
-    - Asynchronous Notifications: Configured Action Mailer workflows to dispatch booking confirmation summaries upon successful transaction commits.
+---
 
-Tech Stack & Tools
-    - Core: Ruby (>= 3.x)
-    - Framework: Ruby on Rails (>= 7.x)
-    - Database: SQLite3 (development) / PostgreSQL-compatible schema
-    - Templating: ERB, HTML5, CSS
-    - Workflow: Git, Bundler, Action Mailer
+ ## Technical Objectives
+ * **Relational Schema Modeling:** Designed normalized relationships between Airport (origin/destination foreign keys), Flight, Booking, and Passenger.
+ * **Advanced Query Filtering:** Built search queries that filter available departures using departure/arrival airport codes and specific date ranges.
+ * **Nested Form Architecture:** Utilized accepts_nested_attributes_for to dynamically build and persist multiple Passenger records inside a single Booking form submission.
+ * **Transactional Integrity:** Ensured flight reservations and related passenger assignments save atomically to avoid orphan database records.
+ * **Asynchronous Notifications:** Configured Action Mailer workflows to dispatch booking confirmation summaries upon successful transaction commits.
+
+## Tech Stack & Tools
+* **Core:** Ruby (>= 3.x)
+* **Framework:** Ruby on Rails (>= 7.x)
+* **Database:** SQLite3 (development) / PostgreSQL-compatible schema
+* **Templating:** ERB, HTML5, CSS
+* **Workflow:** Git, Bundler, Action Mailer
     
-Architecture & Implementation Notes
-    - Dual Foreign Key Association: The Flight model links to the Airport table twice using custom foreign keys (departure_airport_id and arrival_airport_id), referencing the same underlying resource via distinct alias associations.
-    - Parameterized Query Security: Avoided raw SQL interpolation during search filtering by leveraging Active Record's parameterized query hashes to mitigate SQL injection risks.
+## Architecture & Implementation Notes
+* **Dual Foreign Key Association:** The Flight model links to the Airport table twice using custom foreign keys (departure_airport_id and arrival_airport_id), referencing the same underlying resource via distinct alias associations.
+* **Parameterized Query Security:** Avoided raw SQL interpolation during search filtering by leveraging Active Record's parameterized query hashes to mitigate SQL injection risks.
 
 Running Locally
 ### 1. Clone the repository
